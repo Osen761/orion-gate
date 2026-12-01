@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1275" viewBox="0 0 1800 1275" role="img" aria-labelledby="title desc">
+<title id="title">Orion Gate architecture</title>
+<desc id="desc">AI agents authenticate with tenant-scoped credentials and pass through schema projection, an AST firewall, a differencing guard, read-only execution, and result masking. Orion Gate connects to PostgreSQL, MySQL, or BigQuery and optionally sends row-free audit metadata to cloud telemetry.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#00c896" stroke-width="1.5"/></marker><marker id="mutedArrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#89939e" stroke-width="1.5"/></marker></defs>
+<rect width="1800" height="1275" fill="#0c1117"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#e2e8ef}.muted{fill:#adb7c2}.mono{font-family:monospace}.label{fill:#89939e;font-family:monospace;font-weight:bold}</style>
+<path d="M111 47 L148 68 L148 108 L111 128 L75 108 L75 68 Z" fill="none" stroke="#00bd91" stroke-width="2"/>
+<path d="M94 96 L111 87 L128 78" fill="none" stroke="#00bd91" stroke-width="2"/>
+<circle cx="94" cy="96" r="5" fill="#e2e8ef"/>
+<circle cx="111" cy="87" r="5" fill="#e2e8ef"/>
+<circle cx="128" cy="78" r="5" fill="#e2e8ef"/>
+<text x="177" y="102" font-size="44" font-weight="bold">Orion</text>
+<text x="304" y="102" fill="#00bd91" font-size="44" font-weight="bold" style="fill:#00bd91">Gate</text>
+<text x="1728" y="95" font-size="24" class="label" text-anchor="end">ARCHITECTURE</text>
+<path d="M72 149 H1728" fill="none" stroke="#30363e" stroke-width="2"/>
+<text x="72" y="190" font-size="22" class="label">AI AGENTS</text>
+<rect x="72" y="211" width="312" height="64" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<text x="228" y="252" font-size="26" text-anchor="middle">Claude Desktop</text>
+<path d="M228 275 V294" fill="none" stroke="#48515c" stroke-width="2"/>
+<rect x="408" y="211" width="312" height="64" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<text x="564" y="252" font-size="26" text-anchor="middle">Cursor</text>
+<path d="M564 275 V294" fill="none" stroke="#48515c" stroke-width="2"/>
+<rect x="744" y="211" width="312" height="64" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<text x="900" y="252" font-size="26" text-anchor="middle">LangGraph</text>
+<path d="M900 275 V294" fill="none" stroke="#48515c" stroke-width="2"/>
+<rect x="1080" y="211" width="312" height="64" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<text x="1236" y="252" font-size="26" text-anchor="middle">OpenAI</text>
+<path d="M1236 275 V294" fill="none" stroke="#48515c" stroke-width="2"/>
+<rect x="1416" y="211" width="312" height="64" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<text x="1572" y="252" font-size="26" text-anchor="middle">Custom Agent</text>
+<path d="M1572 275 V294" fill="none" stroke="#48515c" stroke-width="2"/>
+<path d="M228 294 H1572" fill="none" stroke="#48515c" stroke-width="2"/>
+<path d="M900 294 V310" fill="none" stroke="#48515c" stroke-width="2"/>
+<rect x="547" y="310" width="706" height="50" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<text x="900" y="344" font-size="24" class="mono muted" text-anchor="middle">Scoped Agent JWT (tenant_id) or API Token</text>
+<path d="M900 360 V390" fill="none" stroke="#00c896" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="72" y="396" width="1656" height="680" rx="10" fill="#0c1117" stroke="#00c896" stroke-width="1.5"/>
+<text x="108" y="444" font-size="38" font-weight="bold">Orion Gate</text>
+<text x="330" y="444" font-size="26" class="muted">FastAPI / CLI</text>
+<text x="1692" y="444" font-size="24" class="mono muted" text-anchor="end">POST /mcp · GET /v1/schema · POST /v1/query</text>
+<path d="M72 470 H1728" fill="none" stroke="#30363e" stroke-width="2"/>
+<rect x="92" y="485" width="1616" height="91" rx="10" fill="#161c22" stroke="#161c22" stroke-width="1.5"/>
+<path d="M585 503 V558" fill="none" stroke="#30363e" stroke-width="2"/>
+<text x="117" y="539.5" font-size="25" class="mono" style="fill:#00bd91">01</text>
+<text x="181" y="539.5" font-size="30" font-weight="bold">Schema Projection</text>
+<text x="618" y="539.5" font-size="28" class="muted">Strips denied tables, PII and raw JSON/JSONB columns pre-prompt.</text>
+<rect x="92" y="582" width="1616" height="150" rx="10" fill="#161c22" stroke="#161c22" stroke-width="1.5"/>
+<path d="M585 600 V714" fill="none" stroke="#30363e" stroke-width="2"/>
+<text x="117" y="666.0" font-size="25" class="mono" style="fill:#00bd91">02</text>
+<text x="181" y="666.0" font-size="30" font-weight="bold">sqlglot AST Firewall</text>
+<text x="618" y="630.0" font-size="28" class="muted">Scope-tree resolution (CTE / UNION / JOIN); injects tenant WHERE.</text>
+<text x="618" y="666.0" font-size="28" class="muted">Blocks *, CROSS/NATURAL/tautology JOIN, OR bypass, FOR UPDATE,</text>
+<text x="618" y="702.0" font-size="28" class="muted">ReDoS regex and obfuscation casts.</text>
+<rect x="92" y="738" width="1616" height="108" rx="10" fill="#161c22" stroke="#161c22" stroke-width="1.5"/>
+<path d="M585 756 V828" fill="none" stroke="#30363e" stroke-width="2"/>
+<text x="117" y="801.0" font-size="25" class="mono" style="fill:#00bd91">03</text>
+<text x="181" y="801.0" font-size="30" font-weight="bold">Differencing Guard</text>
+<text x="618" y="783.0" font-size="28" class="muted">Enforces k-anonymity budgets and post-suppression lock;</text>
+<text x="618" y="819.0" font-size="28" class="muted">blocks negation / NULLIF probes.</text>
+<rect x="92" y="852" width="1616" height="91" rx="10" fill="#161c22" stroke="#161c22" stroke-width="1.5"/>
+<path d="M585 870 V925" fill="none" stroke="#30363e" stroke-width="2"/>
+<text x="117" y="906.5" font-size="25" class="mono" style="fill:#00bd91">04</text>
+<text x="181" y="906.5" font-size="30" font-weight="bold">Read-Only Execution</text>
+<text x="618" y="906.5" font-size="28" class="muted">EXPLAIN cost and max-bytes gates, statement timeouts, row caps.</text>
+<rect x="92" y="949" width="1616" height="108" rx="10" fill="#161c22" stroke="#161c22" stroke-width="1.5"/>
+<path d="M585 967 V1039" fill="none" stroke="#30363e" stroke-width="2"/>
+<text x="117" y="1012.0" font-size="25" class="mono" style="fill:#00bd91">05</text>
+<text x="181" y="1012.0" font-size="30" font-weight="bold">Result Policy Gate</text>
+<text x="618" y="994.0" font-size="28" class="muted">Masks emails, phones, Luhn cards, SSNs, secrets and URIs;</text>
+<text x="618" y="1030.0" font-size="28" class="muted">applies small-group suppression.</text>
+<path d="M480 1076 V1126" fill="none" stroke="#00c896" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1320 1076 V1126" fill="none" stroke="#89939e" stroke-width="2" marker-end="url(#mutedArrow)" stroke-dasharray="8 8"/>
+<rect x="72" y="1133" width="816" height="105" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5"/>
+<rect x="912" y="1133" width="816" height="105" rx="10" fill="#161c22" stroke="#30363e" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="480" y="1175" font-size="30" text-anchor="middle" font-weight="bold">Data sources</text>
+<text x="480" y="1213" font-size="25" class="mono muted" text-anchor="middle">PostgreSQL / MySQL / BigQuery</text>
+<text x="1320" y="1175" font-size="30" text-anchor="middle" font-weight="bold">Optional Cloud Telemetry</text>
+<text x="1320" y="1213" font-size="26" class="muted" text-anchor="middle">Row-free audit metadata</text>
+</svg>

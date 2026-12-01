@@ -17,10 +17,7 @@ Orion Gate is Apache 2.0 software that you run in your own infrastructure. A Clo
 
 ## Architecture
 
-```text
-AI agent ── MCP or REST ──▶ Orion Gate ── read-only SQL ──▶ Database
-AI agent ◀── policy-filtered results ── Orion Gate ◀── query results ── Database
-```
+![Orion Gate architecture: tenant-scoped AI agents pass through five enforcement layers to SQL data sources, with optional cloud telemetry.](docs/assets/orion-gate-architecture.svg)
 
 Orion Gate sits between your AI agents and your databases, enforcing
 policy before queries execute and before results reach the model.
