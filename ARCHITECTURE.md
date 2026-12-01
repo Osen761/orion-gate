@@ -51,3 +51,27 @@ AI Agent / MCP Client / App Backend
 - **MCP Streamable HTTP Server (`orion_gate/api/mcp.py`):** `POST /mcp`, `GET /mcp`, `DELETE /mcp` exposing `list_allowed_tables`, `describe_table_schema`, and `query_governed_sql`
 - **Interactive Attack Simulator (`orion_gate/api/demo_simulator.py`):** `GET /v1/demo/presets`, `POST /v1/demo/simulate`
 - **Optional Control-Plane Telemetry Sync (`orion_gate/security/cloud_sync.py`):** opt-in row-free telemetry & policy-bundle client when `ORION_API_KEY` + `ORION_CLOUD_URL` are configured.
+
+## How policy applies to a request
+
+**Before the query.** Schema projection exposes only the approved tables and columns under the caller’s policy. The same projection defines which fields the SQL validator accepts.
+
+**During validation and execution.** Gate parses the query in the configured database dialect. It resolves table references in their own scopes, applies tenant filters to mapped tables, and clamps the row count. Approved SQL runs with the configured database connection and execution limits.
+
+**Before returning results.** Gate applies configured column masks, checks for common secrets and personal data, and can suppress small groups. See the [security boundaries](SECURITY.md#known-limitations) for what these checks cover.
+
+PostgreSQL row-level security applies inside the database, including to clients that connect directly. Gate applies policy on its HTTP interfaces and adds schema projection and result masking. Use both where possible.
+
+## Verification and performance
+
+The [test suite](tests/) covers SQL policy, schema projection, tenant tokens, result masking, CLI behavior, and API responses. After installing the development extra with `python -m pip install -e '.[dev]'`, run:
+
+```sh
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The [AST benchmark](benchmarks/ast_latency.py) measures validation for simple reads, aggregates with joins, and rejected queries. It excludes transport, database execution, and result masking. One reference run on an Intel Core i5-4310U at 2.00 GHz with Python 3.12.3 measured 4.77 ms median and 12.43 ms p99 across 3,000 measured runs after 60 warmups.
+
+```sh
+PYTHONPATH=. python benchmarks/ast_latency.py --iterations 3000 --warmup 60
+```

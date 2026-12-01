@@ -2,6 +2,7 @@ include LICENSE
 include README.md
 include SECURITY.md
 include ARCHITECTURE.md
+include GETTING_STARTED.md
 include ROADMAP.md
 include Dockerfile.gate
 include server.json

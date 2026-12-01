@@ -29,3 +29,11 @@ We aim to acknowledge reports within 48 hours and provide an assessment or patch
    - Rotate `ORION_JWT_SECRET` on a regular schedule and keep agent token TTLs short (`ttl <= 900` seconds recommended).
    - Never expose `ORION_JWT_SECRET`, `ORION_LOCAL_TOKEN`, or raw `DATABASE_URL` credentials in agent prompts, MCP instructions, or tool responses.
 4. **No In-Process Code Execution:** `orion-gate` executes only parsed read-only `SELECT` / `WITH` SQL statements; there is no Python sandbox or `exec()` runtime inside the open-source firewall.
+
+## Known limitations
+
+- **Database dialects and extensions.** Set `datasource.dialect` to match your database. Test on the actual engine and extensions you deploy, and keep native database permissions in place.
+- **Views and privileged functions.** Gate cannot inspect and rewrite SQL inside a database view or a privileged function. Enforce tenant scope inside the database. Expose tables without a tenant column through an approved tenant-filtered view or leave them outside the allowlist.
+- **Aggregate disclosure.** Minimum group sizes and differencing checks reduce some disclosure risks. They do not provide differential privacy. For sensitive datasets, restrict the aggregates agents can request.
+- **Free-text data.** Result scrubbing recognizes configured fields and common secret and identifier patterns. Deny or mask text columns that can contain sensitive prose.
+- **Direct database access.** Gate governs requests that pass through its HTTP interfaces. Enforce database-side restrictions for other clients.
