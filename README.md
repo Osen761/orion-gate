@@ -13,7 +13,13 @@ Orion Gate is Apache 2.0 software that you run in your own infrastructure. A Clo
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![MCP](https://img.shields.io/badge/MCP-supported-green)
 
-[Documentation](https://orion-web--mkulima-d5242.us-central1.hosted.app/docs/) · [Quickstart](#quickstart) · [Architecture](ARCHITECTURE.md)
+[Website](https://orion-web--mkulima-d5242.us-central1.hosted.app/) · [Documentation](https://orion-web--mkulima-d5242.us-central1.hosted.app/docs/) · [Quickstart](#quickstart) · [Try Orion Cloud](https://orion-web--mkulima-d5242.us-central1.hosted.app/signup/)
+
+## Start here
+
+- **Run Gate yourself** — follow the [offline quickstart](#quickstart), then [connect your database and agent](https://orion-web--mkulima-d5242.us-central1.hosted.app/docs/#rest-api) over REST or MCP. No Cloud account is required.
+- **Use the hosted service** — [create an Orion Cloud account](https://orion-web--mkulima-d5242.us-central1.hosted.app/signup/) and follow the [hosted setup guide](https://orion-web--mkulima-d5242.us-central1.hosted.app/docs/?release=4a8b8dc#hosted-quickstart). Cloud manages the gateway and connects to your database.
+- **Explore before integrating** — try the [interactive attack simulator](https://orion-web--mkulima-d5242.us-central1.hosted.app/) or [agent playground](https://orion-web--mkulima-d5242.us-central1.hosted.app/playground/). These demos let you explore behavior before connecting your own database.
 
 ## Architecture
 
@@ -110,6 +116,10 @@ Review the [security policy](SECURITY.md) and [architecture](ARCHITECTURE.md) be
 | **Standalone Gate** | Your self-hosted gateway | No Cloud service required |
 | **Hybrid Gate + Cloud** | Your self-hosted gateway | Centralized policies, fleet management, and audit history |
 | **Hosted Cloud gateway** | Orion Cloud connects to your database and processes query results | Managed gateway and centralized administration |
+
+[Open Orion Cloud](https://orion-web--mkulima-d5242.us-central1.hosted.app/) · [Create an account](https://orion-web--mkulima-d5242.us-central1.hosted.app/signup/) · [Sign in](https://orion-web--mkulima-d5242.us-central1.hosted.app/login/) · [Hosted setup guide](https://orion-web--mkulima-d5242.us-central1.hosted.app/docs/?release=4a8b8dc#hosted-quickstart)
+
+Orion Cloud’s application and console are closed-source. This repository contains the independently usable Apache 2.0 Gate.
 
 In hybrid mode, database credentials and raw query results stay in your infrastructure. Gate can send redacted audit metadata to Cloud and pull published policies when those features are enabled. [Orion Cloud deployment guide](https://orion-web--mkulima-d5242.us-central1.hosted.app/docs/#orion-cloud)
 
